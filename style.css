@@ -1,0 +1,251 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    user-select: none;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #070707 0%, #000 100%);
+    overflow: hidden;
+    color: #e6ffff;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg,
+            #00ffff,
+            #ff00ff,
+            #00ffaa,
+            #0088ff,
+            #ff00ff);
+    filter: blur(220px);
+    animation: rotateGradient 16s linear infinite;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+@keyframes rotateGradient {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #00ffff, transparent);
+    border-radius: 50%;
+    animation: floatParticle 8s linear infinite;
+    opacity: 0.7;
+    filter: blur(1px);
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-100px) scale(1.2);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: repeating-radial-gradient(circle at 20% 30%,
+            rgba(0, 255, 255, 0.08) 0px,
+            transparent 2px,
+            transparent 80px),
+        repeating-radial-gradient(circle at 70% 60%,
+            rgba(255, 0, 255, 0.1) 0px,
+            transparent 2px,
+            transparent 90px),
+        repeating-radial-gradient(circle at 40% 80%,
+            rgba(0, 255, 255, 0.06) 0px,
+            transparent 2px,
+            transparent 100px);
+    animation: shimmerParticles 20s linear infinite alternate;
+    opacity: 0.25;
+}
+
+@keyframes shimmerParticles {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        transform: translateY(-30px) scale(1.05);
+    }
+}
+
+.rock-paper-scissor-menu,
+.crud-menu {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 25px 0;
+}
+
+.rock-paper-scissor-menu {
+    background: rgba(15, 15, 25, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 2.2rem 3.5rem;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.08),
+        inset 0 0 40px rgba(255, 255, 255, 0.03);
+    animation: floatMenu 8s ease-in-out infinite;
+}
+
+@keyframes floatMenu {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+button {
+    font-size: 3.8rem;
+    color: #eaffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(0, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 1.2rem 1.8rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.08);
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    width: 130%;
+    height: 130%;
+    top: 100%;
+    left: -15%;
+    background: linear-gradient(180deg,
+            rgba(0, 255, 255, 0.3),
+            rgba(255, 0, 255, 0.3),
+            transparent);
+    filter: blur(6px);
+    transition: 0.5s;
+}
+
+button:hover::before {
+    top: -25%;
+}
+
+button:hover {
+    transform: scale(1.15);
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 45px rgba(0, 255, 255, 0.4),
+        0 0 70px rgba(255, 0, 255, 0.3);
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+    filter: brightness(1.2);
+}
+
+.crud-menu button {
+    font-size: 2rem;
+    padding: 1rem 1.4rem;
+    border-radius: 18px;
+    background: rgba(20, 20, 30, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.crud-menu button:hover {
+    background: rgba(0, 255, 255, 0.15);
+    transform: translateY(-4px) scale(1.12);
+    box-shadow: 0 0 35px rgba(0, 255, 255, 0.3),
+        0 0 60px rgba(255, 0, 255, 0.25);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(255, 0, 255, 0.3);
+    }
+}
+
+button {
+    animation: pulse 5s ease-in-out infinite;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    border: 1px solid transparent;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+button:hover::after {
+    opacity: 1;
+    animation: borderGlow 4s linear infinite;
+}
+
+@keyframes borderGlow {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .rock-paper-scissor-menu {
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1.4rem;
+    }
+
+    button {
+        font-size: 2.6rem;
+    }
+
+    .crud-menu {
+        gap: 1.2rem;
+    }
+}
